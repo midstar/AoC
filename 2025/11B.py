@@ -17,6 +17,7 @@ def nbr_paths(devices,device,end_device,not_allowed,clear_cache = True):
 def solve(input):
     devices = {l.split(':')[0] : l.split(':')[1].split() for l in input.splitlines()}
     result = 0
+
     # svr - fft - dac - out
     a = nbr_paths(devices,'svr','fft',('dac'))
     b = nbr_paths(devices,'fft','dac',('svr'))
@@ -26,7 +27,7 @@ def solve(input):
     # svr - dac - fft - out
     a = nbr_paths(devices,'svr','dac',('fft'))
     b = nbr_paths(devices,'dac','fft',('svr'))
-    c = nbr_paths(devices,'fft','out',('svr','fft'))
+    c = nbr_paths(devices,'fft','out',('svr','dac'))
     result += a*b*c
     
     return result
