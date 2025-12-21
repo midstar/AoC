@@ -1,4 +1,4 @@
-import sys, math
+import sys
 
 def solve(input):
     corners = [tuple(map(int,line.split(','))) for line in input.splitlines()]
@@ -7,9 +7,9 @@ def solve(input):
     areas = []
     corners_left = corners.copy()
     while(corners_left):
-        corner = corners_left.pop()
-        for corner2 in corners_left:
-            area = (abs(corner[0] - corner2[0])+1)*(abs(corner[1] - corner2[1])+1)
+        c1,r1 = corners_left.pop()
+        for c2, r2 in corners_left:
+            area = (abs(c1 - c2)+1)*(abs(r1 - r2)+1)
             areas.append(area)
     return(max(areas))
 
